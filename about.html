@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Đặng Hải Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.4);
+            --border-color: rgba(0, 240, 255, 0.1);
+            --border-hover: rgba(0, 240, 255, 0.4);
+            
+            /* Neon Palette - Japanese Cyberpunk */
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0072ff;
+            --neon-pink: #ff0055;
+            --text-main: #f0f3f9;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            position: relative;
+        }
+
+        /* Hiệu ứng mờ ảo góc trái trên và phải dưới giống trong ảnh */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10%; left: -10%; width: 50%; height: 50%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: -10%; right: -10%; width: 50%; height: 50%;
+            background: radial-gradient(circle, rgba(114, 0, 255, 0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .portfolio-box {
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px 20px;
+            background: rgba(8, 14, 29, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        /* Nút quay lại trang chủ thiết kế Cyberpunk Nhật Bản */
+        .btn-back {
+            position: absolute;
+            top: -50px;
+            left: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        /* --- CỘT TRÁI: SIDEBAR PROFILE --- */
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding-right: 20px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid transparent;
+            background-image: linear-gradient(var(--bg-color), var(--bg-color)), linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+        }
+
+        .profile-sidebar h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-sidebar p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            max-width: 240px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-icons a {
+            color: var(--neon-cyan);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+            filter: drop-shadow(0 0 8px var(--neon-cyan));
+        }
+
+        .social-icons svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* --- CỘT PHẢI: NỘI DUNG CHÍNH --- */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .main-title span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .sub-title {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* Các khối phần (Section Blocks) */
+        .info-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .info-section:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.03);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+        }
+        
+        .info-section:nth-child(4) .section-header {
+            color: var(--neon-pink);
+        }
+
+        .info-section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Thẻ kỹ năng (Skills wrapper) */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .skill-tag {
+            background: rgba(13, 30, 62, 0.5);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            color: #a4b3c6;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* TRANG TRÍ PHỤ KIỂU NHẬT BẢN */
+        .jp-watermark {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.03);
+            letter-spacing: 4px;
+            writing-mode: vertical-rl;
+            pointer-events: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .portfolio-box {
+                grid-template-columns: 1fr;
+                padding: 30px;
+                margin-top: 60px;
+            }
+            .profile-sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding-right: 0;
+                padding-bottom: 30px;
+            }
+            .main-title {
+                font-size: 2rem;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-box">
+        <a href="index.html" class="btn-back">← HOME / 返回</a>
+
+        <aside class="profile-sidebar">
+            <div class="avatar-wrapper">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80" alt="Đặng Hải Anh" class="avatar">
+            </div>
+            <h2>Đặng Hải Anh</h2>
+            <p>Student of Information Technology<br>UET - Vietnam National University</p>
+            
+            <div class="social-icons">
+                <a href="#" title="Website">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </a>
+                <a href="#" title="Projects">
+                    <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+                </a>
+                <a href="#" title="Contact">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <main class="profile-content">
+            <h1 class="main-title">Welcome to my <span>E-Portfolio</span></h1>
+            <p class="sub-title">A digital space where I showcase my journey, skills, and passion for technology.</p>
+
+            <div class="info-section">
+                <div class="section-header">
+                    <span>👋</span> About Me
+                </div>
+                <p>Xin chào! Tôi là Đặng Hải Anh — một sinh viên đam mê công nghệ, thiết kế website và khám phá các công cụ số hiện đại. Tôi luôn cố gắng phát triển bản thân thông qua việc học tập, xây dựng dự án cá nhân và trải nghiệm thực tế.</p>
+            </div>
+
+            <div class="info-section">
+                <div class="section-header">
+                    <span>🎯</span> Goals & Direction
+                </div>
+                <p>Mục tiêu của tôi là trở thành một Front-end / Web Developer chuyên nghiệp, có khả năng tạo ra những giao diện hiện đại, trực quan và mang lại trải nghiệm tốt cho người dùng.</p>
+            </div>
+
+            <div class="info-section">
+                <div class="section-header">
+                    <span>🚀</span> Skills
+                </div>
+                <div class="skills-grid">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Java</span>
+                    <a href="https://github.com/Fliellie" target="_blank" class="skill-tag">Git & GitHub</a>
+                    <a href="https://www.facebook.com/hai.anh.dang.747925/" target="_blank" class="skill-tag">FaceBook</a>
+                    <span class="skill-tag">UI/UX</span>
+                </div>
+            </div>
+        </main>
+
+        <div class="jp-watermark">ポートフォリオ</div>
+    </div>
+
+</body>
+</html>

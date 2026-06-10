@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh chứng Bài tập 2 - Đặng Hải Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.5);
+            --border-color: rgba(0, 240, 255, 0.15);
+            --border-hover: rgba(0, 240, 255, 0.5);
+            
+            /* Cyberpunk Palette */
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0072ff;
+            --neon-pink: #ff0055;
+            --neon-amber: #ff9d00;
+            --text-main: #f0f3f9;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- NÚT BACK TO DASHBOARD --- */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        /* --- TIÊU ĐỀ TRANG --- */
+        .page-header {
+            margin-bottom: 50px;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .jp-sub {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* --- LƯỚI KHỐI NỘI DUNG CHÍNH (4 NHÓM) --- */
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 12px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .card-num {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: rgba(0, 240, 255, 0.05);
+            font-family: monospace;
+            line-height: 1;
+        }
+
+        .content-card h3 {
+            font-size: 1.15rem;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            font-weight: 600;
+            max-width: 85%;
+        }
+
+        .content-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            text-align: justify;
+        }
+
+        /* --- PHẦN NHIỆM VỤ HỌC TẬP (TIMELINE) --- */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .task-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--neon-blue);
+            margin-bottom: 8px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .task-card p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* --- HỘP LƯU Ý (ALERT BOX) --- */
+        .warning-box {
+            background: rgba(255, 157, 0, 0.03);
+            border: 1px solid rgba(255, 157, 0, 0.2);
+            border-left: 4px solid var(--neon-amber);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 50px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .warning-box span {
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .warning-box p {
+            font-size: 0.9rem;
+            color: #d1b48c;
+            text-align: justify;
+        }
+
+        /* --- HỆ THỐNG ẢNH MINH CHỨNG GRID --- */
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .evidence-item {
+            background: #0d1426;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            transition: all 0.3s ease;
+        }
+
+        .evidence-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: all 0.4s ease;
+        }
+
+        .evidence-item:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 114, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .evidence-item:hover img {
+            opacity: 1;
+            transform: scale(1.03);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .tasks-grid { grid-template-columns: repeat(2, 1fr); }
+            .evidence-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <a href="index.html" class="btn-back">← Back to Dashboard / 返回</a>
+
+        <header class="page-header">
+            <h1>Minh chứng tuần học 6: <span>An toàn & Liêm chính học thuật</span></h1>
+            <span class="jp-sub">アカデミック・インテグリティと安全 // ACADEMIC INTEGRITY & CYBER SECURITY</span>
+        </header>
+
+        <h2 class="section-title">📘 Nội dung chính bài học</h2>
+        <section class="content-grid">
+            
+            <div class="content-card">
+                <div class="card-num">01</div>
+                <h3>An toàn thông tin cá nhân và bảo vệ thiết bị số</h3>
+                <p>Nội dung trọng tâm này giúp sinh viên tự trả lời các câu hỏi cốt lõi: Dấu chân số và danh tính số là gì? Có những nguy cơ an ninh mạng phổ biến nào đang trực tiếp nhắm vào sinh viên hằng ngày và làm thế nào để phòng tránh chúng một cách chủ động? Nghiên cứu và áp dụng các biện pháp thực hành tốt nhất để thiết lập hàng rào bảo vệ vững chắc cho hệ thống máy tính cũng như toàn bộ nguồn dữ liệu cá nhân quan trọng của bạn.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">02</div>
+                <h3>An toàn, sức khỏe và trách nhiệm trong môi trường số</h3>
+                <p>Chuyên mục này giúp người học hiểu sâu sắc: Việc sử dụng các công nghệ số liên tục ảnh hưởng đến sức khỏe thể chất và đời sống tinh thần của chúng ta như thế nào? Từ đó, xác định rõ ràng trách nhiệm cá nhân của một công dân số đối với sự phát triển bền vững của cộng đồng xung quanh và môi trường sinh thái chung trong kỷ nguyên số hóa.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">03</div>
+                <h3>Liêm chính học thuật và phòng chống hành vi đạo văn</h3>
+                <p>Nội dung này tập trung giải đáp cặn kẽ: Liêm chính học thuật là gì và tại sao nó lại đóng vai trò quyết định đến uy tín của người học? Nhận diện rõ các hình thức gian lận học thuật phổ biến hiện nay là gì? Học cách triển khai các kỹ năng trích dẫn tài liệu, diễn giải ý tưởng và lập danh mục nguồn tham khảo đúng quy chuẩn để phòng tránh triệt để các rủi ro liên quan đến đạo văn.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">04</div>
+                <h3>Đạo đức, trách nhiệm và pháp luật khi sử dụng AI</h3>
+                <p>Bài học giới thiệu toàn diện: AI tạo sinh đang đặt ra những thách thức mới nào cho vấn đề liêm chính học thuật? Sinh viên cần tuân thủ những nguyên tắc đạo đức cốt lõi nào và phải tìm hiểu các quy định pháp luật cơ bản của Việt Nam ra sao khi khai thác, sử dụng AI và sáng tạo các sản phẩm nội dung số trong học tập.</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">🚀 Nhiệm vụ học tập cần hoàn thành</h2>
+        <section class="tasks-container">
+            <div class="tasks-grid">
+                
+                <div class="task-card">
+                    <span class="task-label">Thứ nhất</span>
+                    <p>Nghiên cứu bài giảng trực tuyến: Hoàn thành việc xem và phân tích toàn bộ các video bài giảng chuyên sâu tương ứng trực quan với 04 nhóm nội dung chính, nhằm nhận diện toàn diện các nguy cơ an ninh mạng và hiểu rõ các nguyên tắc bảo vệ an toàn danh tính số.</p>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-label">Thứ hai</span>
+                    <p>Đọc tài liệu và nghiên cứu văn bản pháp luật: Nghiên cứu kỹ lưỡng tệp tài liệu lý thuyết đính kèm, đối chiếu và trang bị các hướng dẫn cụ thể về quy định pháp luật cơ bản của Việt Nam liên quan đến bản quyền, sở hữu trí tuệ và đạo đức công nghệ khi ứng dụng Trí tuệ nhân tạo tạo sinh (Generative AI).</p>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-label">Thứ ba</span>
+                    <p>Thực hành kiểm điểm liêm chính và trích dẫn chuẩn APA: Tham gia hoạt động thực hành phân tích các tình huống vi phạm liêm chính học thuật phổ biến. Vận dụng thành thạo các kỹ năng trích dẫn trực tiếp, diễn giải nội dung (paraphrasing) để xây dựng bài báo cáo nghiên cứu hoàn chỉnh, cam kết phòng chống đạo văn.</p>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-label">Thứ tư</span>
+                    <p>Hoàn thành bài đánh giá trắc nghiệm khách quan: Trả lời đầy đủ hệ thống câu hỏi kiểm tra sau khi đã kết thúc toàn bộ tiến trình xem video và đọc tài liệu đính kèm, nhằm củng cố vững chắc ý thức trách nhiệm của một công dân số đối với cộng đồng và môi trường.</p>
+                </div>
+
+            </div>
+
+            
+        </section>
+
+        <h2 class="section-title">📂 Ảnh chụp màn hình minh chứng kết quả</h2>
+        <section class="evidence-grid">
+            
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-15-28.png" alt="Minh chứng tiến độ học tập tuần 2">
+            </div>
+
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-16-58.png" alt="Kết quả thảo luận CRAAP trên diễn đàn">
+            </div>
+
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-17-43.png" alt="Kết quả hoàn thành 15 câu trắc nghiệm">
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

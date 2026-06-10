@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio - Đặng Hải Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.6);
+            --border-color: rgba(0, 240, 255, 0.15);
+            --border-hover: rgba(0, 240, 255, 0.6);
+            
+            /* Neon Palette - Japanese Cyberpunk */
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0072ff;
+            --neon-pink: #ff0055;
+            --text-main: #f0f3f9;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background-image: linear-gradient(var(--bg-color), var(--bg-color)), linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .avatar-container::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border-radius: 50%;
+            border: 1px dashed var(--neon-cyan);
+            opacity: 0.5;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.05rem;
+        }
+
+        /* Nút Tìm hiểu thêm phong cách công nghệ */
+        .btn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            color: var(--neon-cyan);
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            clip-path: polygon(0 0, 90% 0, 100% 30%, 100% 100%, 10% 100%, 0 70%);
+        }
+
+        .btn-more:hover {
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTION COMMONS --- */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--neon-cyan);
+        }
+
+        .section-title::after {
+            content: attr(data-jp);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            opacity: 0.03;
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #fff;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        /* --- ASSIGNMENTS GRID --- */
+        .assignments {
+            margin-bottom: 90px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            height: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 0;
+            background: var(--neon-cyan);
+            transition: height 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.08);
+        }
+
+        .card:hover::before {
+            height: 100%;
+        }
+
+        .card-tag {
+            color: var(--neon-blue);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* --- REFLECTION SECTION --- */
+        .reflection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .reflection-item {
+            background: var(--card-bg);
+            border-left: 4px solid var(--neon-cyan);
+            border-top: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            border-right: 1px solid rgba(255,255,255,0.02);
+            padding: 30px;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .reflection-item:nth-child(2) {
+            border-left-color: var(--neon-blue);
+        }
+
+        .reflection-item:nth-child(3) {
+            border-left-color: var(--neon-pink);
+        }
+
+        .reflection-item:hover {
+            background: rgba(19, 29, 54, 0.8);
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.02);
+        }
+
+        .reflection-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .reflection-icon {
+            font-size: 1.3rem;
+        }
+
+        .reflection-header h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .reflection-item:nth-child(1) h3 { color: var(--neon-cyan); }
+        .reflection-item:nth-child(2) h3 { color: var(--neon-blue); }
+        .reflection-item:nth-child(3) h3 { color: var(--neon-pink); }
+
+        .reflection-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title::after {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="hero">
+            <div class="avatar-container">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Đặng Hải Anh" class="avatar">
+            </div>
+            <h1>Xin chào, tôi là <span>Đặng Hải Anh</span></h1>
+            <p>Tôi là sinh viên ngành Công nghệ Thông tin tại UET, yêu thích thiết kế website, UI/UX và khám phá công nghệ mới. Portfolio này là nơi lưu giữ hành trình học tập và phát triển bản thân của tôi.</p>
+            <a href="about.html" class="btn-more">Tìm hiểu thêm về tôi &rarr;</a>
+        </header>
+
+        <section class="assignments">
+            <h2 class="section-title" data-jp="課題 / PROJECTS">Các <span>Bài Tập</span></h2>
+            
+            <div class="grid">
+                <a href="bai-tap-1.html" class="card-link">
+                    <div class="card">
+                        <span class="card-tag">Bài tập 1 – Bài 1</span>
+                        <h3>Máy tính và các thiết bị ngoại vi</h3>
+                        <p>Hiểu cấu trúc máy tính và cách vận hành các thiết bị ngoại vi, khảo sát phần cứng và lắp đặt thử nghiệm thực tế.</p>
+                    </div>
+                </a>
+
+                <a href="bai-tap-2.html" class="card-link">
+                    <div class="card">
+                        <span class="card-tag">Bài tập 2 – Bài 2</span>
+                        <h3>Khai thác dữ liệu và thông tin</h3>
+                        <p>Thu thập, lọc và phân tích dữ liệu từ Internet bằng các công cụ xử lý dữ liệu hiện đại, tối ưu hóa quy trình tìm kiếm khoa học.</p>
+                    </div>
+                </a>
+
+                <a href="bai-tap-3.html" class="card-link">
+                    <div class="card">
+                        <span class="card-tag">Bài tập 2 – Bài 3</span>
+                        <h3>Tổng quan về trí tuệ nhân tạo</h3>
+                        <p>Nghiên cứu sâu về các mô hình AI, ứng dụng thực tế trong đời sống và thực hiện thuyết trình chuyên sâu về tác động mang tính cách mạng của AI.</p>
+                    </div>
+                </a>
+
+                <a href="bai-tap-4.html" class="card-link">
+                    <div class="card">
+                        <span class="card-tag">Bài tập 3 – Bài 4</span>
+                        <h3>Giao tiếp trong môi trường số</h3>
+                        <p>Làm việc nhóm trực tuyến hiệu quả thông qua các hệ sinh thái quản lý dự án như Trello, Slack và nhiều công cụ cộng tác thế hệ mới.</p>
+                    </div>
+                </a>
+
+                <a href="bai-tap-5.html" class="card-link">
+                    <div class="card">
+                        <span class="card-tag">Bài tập 2 – Bài 5</span>
+                        <h3>Sáng tạo nội dung số</h3>
+                        <p>Thiết kế đồ họa truyền thông, thực hiện biên tập - dựng video sáng tạo và xây dựng hoàn chỉnh một sản phẩm truyền thông số đa nền tảng.</p>
+                    </div>
+                </a>
+
+                <a href="bai-tap-6.html" class="card-link">
+                    <div class="card">
+                        <span class="card-tag">Bài tập 4 – Bài 6</span>
+                        <h3>An toàn & Liêm chính học thuật</h3>
+                        <p>Thực hành các giải pháp bảo mật thông tin cá nhân tối ưu trên không gian mạng và nghiên cứu quy chuẩn trích dẫn tài liệu chuẩn xác theo hệ thống APA.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="reflection">
+            <h2 class="section-title" data-jp="総括 / REFLECTION">Nhìn Nhận & <span>Tổng Kết</span></h2>
+            
+            <div class="reflection-list">
+                <div class="reflection-item">
+                    <div class="reflection-header">
+                        <span class="reflection-icon">🌟</span>
+                        <h3>Trải nghiệm & Cảm nhận</h3>
+                    </div>
+                    <p>Hành trình xây dựng E-Portfolio này không đơn thuần là một bài tập học thuật thông thường, mà là một trải nghiệm số vô cùng ý nghĩa đối với bản thân tôi. Nó đóng vai trò như một cuốn nhật ký công nghệ giúp tôi nhìn lại từng bước đi vững chắc trong tiến trình học tập của mình. Quá trình này đã giúp tôi tự tin hơn rất nhiều trong việc hệ thống hóa lượng kiến thức khổng lồ, học cách đóng gói sản phẩm cá nhân và trình bày chúng một cách có tư duy, trực quan và chuyên nghiệp trước mắt mọi người.</p>
+                </div>
+
+                <div class="reflection-item">
+                    <div class="reflection-header">
+                        <span class="reflection-icon">📚</span>
+                        <h3>Kiến thức & Kỹ năng đạt được</h3>
+                    </div>
+                    <p>Xuyên suốt chặng đường thực hiện các dự án, tôi đã tích lũy và củng cố được nền tảng vững chắc về hạ tầng Công nghệ thông tin, xu hướng phát triển của Trí tuệ nhân tạo (AI) và cách thức khai thác tối ưu nguồn dữ liệu lớn hiện đại. Không dừng lại ở lý thuyết suông, tôi còn được nâng cấp tư duy số nhạy bén, làm chủ các kỹ năng thực tế quan trọng như làm việc nhóm từ xa (teamwork), tối ưu hóa luồng giao tiếp trực tuyến và thành thục các quy tắc cốt lõi về tính an toàn, bảo mật trên Internet.</p>
+                </div>
+
+                <div class="reflection-item">
+                    <div class="reflection-header">
+                        <span class="reflection-icon">🚀</span>
+                        <h3>Điểm tâm đắc & Thách thức</h3>
+                    </div>
+                    <p>Mảng khiến tôi cảm thấy hào hứng và tâm đắc nhất chính là không gian "Sáng tạo nội dung số" — nơi tôi có thể dung hợp tư duy lập trình logic với lăng kính thẩm mỹ cá nhân thông qua thiết kế UI/UX và truyền thông đồ họa. Mặt khác, thách thức lớn nhất mà tôi từng đối mặt là bài toán quản trị thời gian và tối ưu hóa năng suất hoạt động của các thành viên khi cộng tác trực tuyến qua các công cụ số. Dẫu vậy, bằng sự chủ động và kỷ luật, tôi đã học cách sắp xếp công việc khoa học để biến khó khăn thành động lực thúc đẩy hiệu suất làm việc lên mức cao nhất.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

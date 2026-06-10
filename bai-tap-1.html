@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh chứng Bài tập 1 - Đặng Hải Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.5);
+            --border-color: rgba(0, 240, 255, 0.15);
+            --border-hover: rgba(0, 240, 255, 0.5);
+            
+            /* Neon Palette */
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0072ff;
+            --neon-pink: #ff0055;
+            --text-main: #f0f3f9;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        /* --- NÚT BACK TO INDEX --- */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        /* --- TIÊU ĐỀ TRANG --- */
+        .page-header {
+            margin-bottom: 50px;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .jp-sub {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* --- PHẦN NỘI DUNG TUẦN HỌC ĐẦU TIÊN --- */
+        .intro-week {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-week p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .img-requirement {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* --- KHỐI THÔNG TIN NỘI DUNG (MỤC TIÊU & QUÁ TRÌNH) --- */
+        .content-blocks {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border-top: 3px solid var(--neon-blue);
+            border-left: 1px solid rgba(255,255,255,0.03);
+            border-right: 1px solid rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            border-radius: 4px 4px 12px 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:nth-child(2) {
+            border-top-color: var(--neon-pink);
+        }
+
+        .info-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card:nth-child(1) h3 { color: var(--neon-cyan); }
+        .info-card:nth-child(2) h3 { color: var(--neon-pink); }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+            line-height: 1.7;
+        }
+
+        /* --- KHỐI GALLERY MINH CHỨNG SẢN PHẨM --- */
+        .evidence-section {
+            margin-top: 50px;
+        }
+
+        .evidence-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .evidence-item {
+            position: relative;
+            background: #0d1426;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .evidence-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            opacity: 0.85;
+        }
+
+        /* Hiệu ứng quét sáng công nghệ khi hover hình ảnh */
+        .evidence-item:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .evidence-item:hover img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .content-blocks, .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <a href="index.html" class="btn-back">← Back to Dashboard / 返回</a>
+
+        <header class="page-header">
+            <h1>Minh chứng bài tập & <span>Hoạt động thực hành</span></h1>
+            <span class="jp-sub">課題と実習の活動証明書 // SYSTEM EVIDENCE</span>
+        </header>
+
+        <section class="intro-week">
+            <p>
+                <span style="font-size: 1.3rem;">📝</span> 
+                Qua tuần học đầu tiên, tôi đã tiếp thu và nắm vững các nội dung yêu cầu cốt lõi sau:
+            </p>
+            <img src="Screenshot from 2026-06-10 11-11-47.png" alt="Yêu cầu bài học Tuần 1" class="img-requirement">
+        </section>
+
+        <section class="content-blocks">
+            
+            <article class="info-card">
+                <h3>🎯 Mục tiêu bài học</h3>
+                <p>Bài học này hướng tới việc giúp người học làm quen và làm chủ các thành phần cơ bản cấu tạo nên một hệ thống máy tính hiện đại. Mục tiêu cụ thể bao gồm việc nhận diện chính xác chức năng của khối xử lý trung tâm (CPU), bộ nhớ tạm thời (RAM), các ổ cứng lưu trữ (SSD/HDD), và bo mạch chủ. Đồng thời, nghiên cứu sâu về cơ chế giao tiếp, truyền tải dữ liệu của các thiết bị ngoại vi đầu vào như bàn phím, chuột, máy quét và các thiết bị đầu ra như màn hình, máy in thông qua hệ thống cổng kết nối chuẩn hóa.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>⚙️ Quá trình thực hiện & Sản phẩm</h3>
+                <p>Quá trình triển khai được chia làm hai giai đoạn thực nghiệm rõ ràng. Trước hết, tôi tiến hành khảo sát thực tế cấu hình phần cứng của một máy tính trạm, lập bảng thống kê chi tiết thông số bus RAM, tốc độ đọc ghi ổ cứng và phân loại các cổng vật lý tương thích. Tiếp theo, tôi trực tiếp tham gia mô phỏng tháo lắp thiết bị ngoại vi, tinh chỉnh trình điều khiển (driver) hệ thống để tối ưu hóa hiệu suất hoạt động. Sản phẩm cuối cùng được tổng hợp đầy đủ thành một tệp báo cáo kỹ thuật định dạng PDF, đính kèm sơ đồ tư duy phân loại thiết bị cấu trúc và bộ ảnh chụp thực tế toàn bộ các bước thao tác kỹ thuật kết nối phần cứng.</p>
+            </article>
+
+        </section>
+
+        <section class="evidence-section">
+            <h2 class="evidence-title">📂 Ảnh chụp màn hình minh chứng kết quả</h2>
+            
+            <div class="evidence-grid">
+                <div class="evidence-item" title="Xem ảnh lớn">
+                    <img src="bai1danhsach.png" alt="Danh sách kết quả bài tập 1">
+                </div>
+
+                <div class="evidence-item" title="Xem ảnh lớn">
+                    <img src="Screenshot from 2026-06-10 11-08-44.png" alt="Thao tác thực hành phần cứng">
+                </div>
+
+                <div class="evidence-item" title="Xem ảnh lớn">
+                    <img src="Screenshot from 2026-06-10 11-08-50.png" alt="Giao diện thiết lập driver">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

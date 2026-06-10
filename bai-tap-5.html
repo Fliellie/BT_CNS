@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minh chứng Bài tập 2 - Đặng Hải Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.5);
+            --border-color: rgba(0, 240, 255, 0.15);
+            --border-hover: rgba(0, 240, 255, 0.5);
+            
+            /* Cyberpunk Palette */
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0072ff;
+            --neon-pink: #ff0055;
+            --neon-amber: #ff9d00;
+            --text-main: #f0f3f9;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- NÚT BACK TO DASHBOARD --- */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        /* --- TIÊU ĐỀ TRANG --- */
+        .page-header {
+            margin-bottom: 50px;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .jp-sub {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* --- LƯỚI KHỐI NỘI DUNG CHÍNH (4 NHÓM) --- */
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 12px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .card-num {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: rgba(0, 240, 255, 0.05);
+            font-family: monospace;
+            line-height: 1;
+        }
+
+        .content-card h3 {
+            font-size: 1.15rem;
+            color: var(--neon-cyan);
+            margin-bottom: 12px;
+            font-weight: 600;
+            max-width: 85%;
+        }
+
+        .content-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            text-align: justify;
+        }
+
+        /* --- PHẦN NHIỆM VỤ HỌC TẬP (TIMELINE) --- */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .task-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--neon-blue);
+            margin-bottom: 8px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .task-card p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* --- HỘP LƯU Ý (ALERT BOX) --- */
+        .warning-box {
+            background: rgba(255, 157, 0, 0.03);
+            border: 1px solid rgba(255, 157, 0, 0.2);
+            border-left: 4px solid var(--neon-amber);
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 50px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .warning-box span {
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        .warning-box p {
+            font-size: 0.9rem;
+            color: #d1b48c;
+            text-align: justify;
+        }
+
+        /* --- HỆ THỐNG ẢNH MINH CHỨNG GRID --- */
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .evidence-item {
+            background: #0d1426;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            transition: all 0.3s ease;
+        }
+
+        .evidence-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: all 0.4s ease;
+        }
+
+        .evidence-item:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 114, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .evidence-item:hover img {
+            opacity: 1;
+            transform: scale(1.03);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .tasks-grid { grid-template-columns: repeat(2, 1fr); }
+            .evidence-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <a href="index.html" class="btn-back">← Back to Dashboard / 返回</a>
+
+        <header class="page-header">
+            <h1>Minh chứng tuần học 5: <span>Sáng tạo nội dung số</span></h1>
+            <span class="jp-sub">デジタルコンテンツ作成 // DIGITAL CONTENT CREATION</span>
+        </header>
+
+        <h2 class="section-title">📘 Nội dung chính bài học</h2>
+        <section class="content-grid">
+            
+            <div class="content-card">
+                <div class="card-num">01</div>
+                <h3>Khái niệm và quy trình sáng tạo nội dung số</h3>
+                <p>Nội dung này giúp bạn trả lời các câu hỏi cơ bản: Nội dung số là gì và có những loại phổ biến nào? Quy trình để sáng tạo một nội dung từ ý tưởng đến hoàn thiện ra sao? Cần lưu ý gì về bản quyền và sở hữu trí tuệ?</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">02</div>
+                <h3>Công cụ hỗ trợ sáng tạo nội dung số</h3>
+                <p>Nội dung này sẽ giúp bạn khám phá: Có những công cụ nào giúp chúng ta tạo và chỉnh sửa văn bản, hình ảnh, âm thanh, video? Khi nào nên dùng công cụ nào cho phù hợp với từng nhiệm vụ cụ thể?</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">03</div>
+                <h3>Ứng dụng AI tạo sinh trong sáng tạo nội dung</h3>
+                <p>Nội dung này giải đáp: Làm thế nào để sử dụng AI một cách hiệu quả trong từng bước của quy trình sáng tạo, từ lên ý tưởng, viết bản nháp đến tạo hình ảnh? Cần đánh giá và tinh chỉnh nội dung do AI tạo ra như thế nào để đảm bảo chất lượng và tính trung thực?</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">04</div>
+                <h3>Đạo đức và trách nhiệm sáng tạo</h3>
+                <p>Phân tích được các vấn đề cơ bản liên quan đến bản quyền, sở hữu trí tuệ và các quy tắc đạo đức khi sáng tạo và sử dụng nội dung số, đặc biệt là các nội dung do AI tạo ra. Vận dụng các kiến thức để tạo ra các sản phẩm nội dung số đa dạng, phục vụ hiệu quả cho học tập.</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">🚀 Nhiệm vụ học tập cần hoàn thành</h2>
+        <section class="tasks-container">
+            <div class="tasks-grid">
+                
+                <div class="task-card">
+                    <span class="task-label">Thứ nhất</span>
+                    <p>Xem video bài giảng: Nghiên cứu kỹ lưỡng các video hướng dẫn tương ứng với 03 nhóm nội dung cốt lõi để nắm bắt quy trình sáng tạo nội dung một cách có hệ thống.</p>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-label">Thứ hai</span>
+                    <p>Đọc tài liệu đính kèm: Nghiên cứu các tài liệu hướng dẫn, phân tích sâu các vấn đề liên quan đến bản quyền, sở hữu trí tuệ và quy tắc đạo đức khi ứng dụng AI tạo sinh.</p>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-label">Thứ ba</span>
+                    <p>Tham gia hoạt động thực hành: Sử dụng các công cụ AI tạo sinh phổ biến thông qua các kỹ thuật viết câu lệnh (prompt) cơ bản để hỗ trợ thiết kế đồ họa, dựng video và xây dựng sản phẩm truyền thông số hoàn chỉnh.</p>
+                </div>
+
+                <div class="task-card">
+                    <span class="task-label">Thứ tư</span>
+                    <p>Trả lời câu hỏi trắc nghiệm: Hoàn thành hệ thống câu hỏi kiểm tra đánh giá để củng cố vững chắc kiến thức và kỹ năng đã học, sẵn sàng tự tin ứng dụng vào các hoạt động phát triển bản thân.</p>
+                </div>
+
+            </div>
+
+            
+        </section>
+
+        <h2 class="section-title">📂 Ảnh chụp màn hình minh chứng kết quả</h2>
+        <section class="evidence-grid">
+            
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-15-28.png" alt="Minh chứng tiến độ học tập tuần 2">
+            </div>
+
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-16-58.png" alt="Kết quả thảo luận CRAAP trên diễn đàn">
+            </div>
+
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-17-43.png" alt="Kết quả hoàn thành 15 câu trắc nghiệm">
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 3: Tổng quan về Trí tuệ nhân tạo (AI) - Đặng Hải Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.5);
+            --border-color: rgba(0, 240, 255, 0.15);
+            --border-hover: rgba(0, 240, 255, 0.5);
+            
+            /* Cyberpunk Palette */
+            --neon-cyan: #00f0ff;
+            --neon-blue: #0072ff;
+            --neon-pink: #ff0055;
+            --neon-purple: #9d00ff;
+            --text-main: #f0f3f9;
+            --text-muted: #8a99ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- NÚT QUAY LẠI HỆ THỐNG --- */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+            transform: translateX(-4px);
+        }
+
+        /* --- TIÊU ĐỀ TRANG CÔNG NGHỆ --- */
+        .page-header {
+            margin-bottom: 45px;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+            padding-bottom: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .jp-sub {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 45px 0 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 12px;
+        }
+
+        /* --- MỤC TIÊU BÀI HỌC KHỐI LỚN --- */
+        .objective-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.02);
+        }
+
+        .objective-box p {
+            font-size: 1rem;
+            color: var(--text-main);
+            text-align: justify;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .sub-objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .obj-tag-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .obj-tag-card h4 {
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .obj-tag-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+
+        /* --- TRỤ CỘT NỘI DUNG CHÍNH (4 NHÓM) --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .card-num {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: rgba(0, 240, 255, 0.04);
+            font-family: monospace;
+        }
+
+        .content-card h3 {
+            font-size: 1.1rem;
+            color: var(--neon-blue);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .content-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: justify;
+        }
+
+        /* --- QUÁ TRÌNH THỰC HIỆN & SẢN PHẨM --- */
+        .execution-box {
+            background: linear-gradient(135deg, rgba(13, 20, 38, 0.6) 0%, rgba(20, 10, 40, 0.4) 100%);
+            border: 1px solid rgba(157, 0, 255, 0.2);
+            border-left: 4px solid var(--neon-purple);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .execution-box p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            text-align: justify;
+            line-height: 1.7;
+        }
+
+        /* --- NHIỆM VỤ HỌC TẬP MẠNG LƯỚI --- */
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .task-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--neon-pink);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .task-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- HỆ THỐNG ẢNH SCREENSHOT MINH CHỨNG --- */
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .evidence-item {
+            background: #0d1426;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .evidence-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            transition: all 0.4s ease;
+        }
+
+        .evidence-item:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+        }
+
+        .evidence-item:hover img {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+
+        /* RESPONSIVE TRÊN DI ĐỘNG */
+        @media (max-width: 900px) {
+            .sub-objectives-grid, .content-grid, .tasks-grid, .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <a href="index.html" class="btn-back">← Back to Dashboard / 返回</a>
+
+        <header class="page-header">
+            <h1>Bài tập 2 - Bài 3: <span>Tổng quan về trí tuệ nhân tạo (AI)</span></h1>
+            <span class="jp-sub">人工知能の概要 // ARTIFICIAL INTELLIGENCE CORE SYSTEM</span>
+        </header>
+
+        <h2 class="section-title">🎯 Mục tiêu bài học</h2>
+        <section class="objective-box">
+            <p>Bài học mang đến một cái nhìn toàn diện mang tính nền tảng và cập nhật nhất về cuộc cách mạng Trí tuệ nhân tạo (AI). Mục tiêu trọng tâm là giúp người học nắm bắt được lịch sử phát triển, bản chất khoa học của học máy (Machine Learning) và mạng thần kinh nhân tạo (Deep Learning). Đồng thời, bài tập yêu cầu người học phải phân tích, đánh giá được những tác động đa chiều, cả về mặt tích cực trong việc tối ưu hóa năng suất lao động lẫn những thách thức về mặt đạo đức xã hội hay nguy cơ bảo mật mà các mô hình AI tạo sinh đang đặt ra cho nhân loại.</p>
+            
+            <div class="sub-objectives-grid">
+                <div class="obj-tag-card">
+                    <h4>Hiểu rõ AI & Khái niệm</h4>
+                    <p>Trình bày được lịch sử phát triển, các khái niệm cốt lõi (AI, ML, DL, GenAI) và mối quan hệ cấu trúc giữa chúng.</p>
+                </div>
+                <div class="obj-tag-card">
+                    <h4>Nắm vững Nguyên lý & Prompt</h4>
+                    <p>Giải thích cơ chế hoạt động của mô hình ngôn ngữ lớn và vận dụng kỹ thuật Prompt Engineering để tối ưu hóa tương tác.</p>
+                </div>
+                <div class="obj-tag-card">
+                    <h4>Nhận diện Đạo đức & Trách nhiệm</h4>
+                    <p>Nhận diện và phân tích sâu các vấn đề về đạo đức hệ thống, liêm chính học thuật khi ứng dụng công nghệ AI.</p>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-title">📘 Các trụ cột nội dung nghiên cứu</h2>
+        <section class="content-grid">
+            
+            <div class="content-card">
+                <div class="card-num">01</div>
+                <h3>Giới thiệu về Trí tuệ nhân tạo (AI)</h3>
+                <p>Giải mã các câu hỏi bản chất: AI là gì và đã phát triển như thế nào qua các thời kỳ lịch sử? Phân định rõ ranh giới kỹ thuật giữa các khái niệm cốt lõi bao gồm Học máy (ML), Học sâu (DL) và AI Tạo sinh (GenAI).</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">02</div>
+                <h3>AI và phát triển năng lực số</h3>
+                <p>Phân tích trực quan tác động đa chiều của công nghệ AI đến sự dịch chuyển các kỹ năng số của con người. Xác định rõ những cơ hội đột phá và thách thức thực tế đối với sinh viên trong học tập cũng như định hướng sự nghiệp tương lai.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">03</div>
+                <h3>Nguyên lý làm việc & Kỹ thuật Prompt</h3>
+                <p>Nghiên cứu nguyên lý vận hành thuật toán đằng sau các công cụ như ChatGPT. Thực hành phương pháp "giao tiếp" và điều khiển AI hiệu quả thông qua kỹ nghệ viết câu lệnh (Prompt Engineering) để đạt kết quả mong muốn.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-num">04</div>
+                <h3>Thực hành công cụ AI thông dụng</h3>
+                <p>Trực tiếp sử dụng, kiểm thử và so sánh tính năng hiệu suất giữa các mô hình AI tạo sinh phổ biến hàng đầu (ChatGPT, Gemini, Copilot). Định hình tư duy lựa chọn công cụ phù hợp cho từng bài toán học tập cụ thể.</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">🛠️ Quá trình thực hiện & Sản phẩm đính kèm</h2>
+        <section class="execution-box">
+            <p>Tôi đã dành thời gian nghiên cứu sâu các tài liệu chuyên ngành và phân tích một case-study thực tế về việc ứng dụng mô hình ngôn ngữ lớn trong doanh nghiệp. Từ các luận điểm thu thập được, tôi xây dựng một kịch bản thuyết trình đa chiều, phản ánh khách quan góc nhìn khoa học. <strong>Sản phẩm hoàn thiện bao gồm:</strong> Một bộ Slide thiết kế đồ họa chất lượng cao cấu hình trên nền tảng đám mây, một tệp tài liệu văn bản tổng hợp lập luận nghiên cứu dài hơn 5 trang viết và đường link đính kèm mã nguồn video ghi âm bài thuyết trình phản biện dài 10 phút, thể hiện rõ tư duy độc lập cá nhân trước làn sóng đổi mới công nghệ.</p>
+        </section>
+
+        <h2 class="section-title">🏁 Nhiệm vụ học tập đã đồng bộ</h2>
+        <section class="tasks-grid">
+            
+            <div class="task-card">
+                <span class="task-label">Nhiệm vụ 01</span>
+                <p>Nghiên cứu và hoàn thành việc xem 04 video bài giảng ngắn tương ứng trực quan với 04 nhóm nội dung cốt lõi của chương trình.</p>
+            </div>
+
+            <div class="task-card">
+                <span class="task-label">Nhiệm vụ 02</span>
+                <p>Đọc và phân tích sâu tài liệu lý thuyết nâng cao trong tệp "Chuong 3.pdf", đối chiếu phản biện sự khác biệt đối với nội dung video bài giảng.</p>
+            </div>
+
+            <div class="task-card">
+                <span class="task-label">Nhiệm vụ 03</span>
+                <p>Tham gia thảo luận diễn đàn trực tuyến, mổ xẻ và giải quyết các tình huống đạo đức sử dụng AI thực tế quy định tại "Hoạt động học tập 3.2".</p>
+            </div>
+
+            <div class="task-card">
+                <span class="task-label">Nhiệm vụ 04</span>
+                <p>Vượt qua hệ thống đánh giá tự động gồm 15 câu hỏi trắc nghiệm khách quan để kiểm tra toàn diện lượng kiến thức đã tích lũy.</p>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">📂 Ảnh chụp màn hình minh chứng kết quả</h2>
+        <section class="evidence-grid">
+            
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-21-52.png" alt="Minh chứng kết quả kiểm tra trắc nghiệm AI">
+            </div>
+
+            <div class="evidence-item">
+                <img src="Screenshot from 2026-06-10 11-22-52.png" alt="Giao diện hoàn thành học tập học phần AI">
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
